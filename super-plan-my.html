@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Super Plan My · Champion+</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="planmy.css">
+  <link rel="stylesheet" href="super-plan-my.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="images/apple-champion-plus.jpg" alt="Apple Champion+ · Apple Excellence" class="brand-logo">
+      <div class="brand-copy">
+        <strong>Apple Champion+</strong>
+        <span>Super Plan My</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero glass super-intro">
+      <p class="eyebrow">Financiación con bonificación</p>
+      <img src="images/el-corte-ingles-logo.svg" alt="El Corte Inglés" class="hero-eci-logo">
+      <h1 style="margin: 0 0 8px; font-size: 32px; letter-spacing: -0.03em;">Super Plan My</h1>
+      <p style="margin: 0;">Calcula la cuota de tu iPhone y la bonificación mensual según tus compras en alimentación.</p>
+    </section>
+
+    <div style="margin: 16px 0;">
+      <a href="index.html" class="picker-back" style="display: inline-flex; align-items: center; gap: 6px; text-decoration: none;">
+        ‹ Volver al catálogo
+      </a>
+    </div>
+
+    <section class="iphone-picker glass">
+      <div class="picker-heading">
+        <div>
+          <p class="eyebrow">Configura tu simulación</p>
+          <h2>Elige el iPhone</h2>
+        </div>
+        <span class="super-badge" style="padding: 6px 12px; border-radius: 99px; font-size: 13px; font-weight: 700;">24 meses</span>
+      </div>
+
+      <div style="margin-bottom: 16px;">
+        <label style="display: block; font-size: 13px; color: #68758b; margin-bottom: 8px; font-weight: 600;">Modelo</label>
+        <div id="modelFilter" class="filters" style="padding: 0;"></div>
+      </div>
+
+      <div style="margin-bottom: 16px;">
+        <label for="productSelect" style="display: block; font-size: 13px; color: #68758b; margin-bottom: 8px; font-weight: 600;">Modelo y capacidad</label>
+        <select id="productSelect" class="search" style="width: 100%; font-size: 16px; color: inherit; cursor: pointer;"></select>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+        <div>
+          <label for="priceInput" style="display: block; font-size: 13px; color: #68758b; margin-bottom: 6px; font-weight: 600;">Importe del iPhone</label>
+          <div class="search">
+            <input type="number" id="priceInput" step="0.01" min="0">
+            <b style="padding-right: 8px; color: #176bff;">€</b>
+          </div>
+        </div>
+
+        <div>
+          <label for="foodSpendInput" style="display: block; font-size: 13px; color: #68758b; margin-bottom: 6px; font-weight: 600;">Compras mensuales en alimentación</label>
+          <div class="search spend-input">
+            <input type="number" id="foodSpendInput" value="0" step="1" min="0">
+            <b style="padding-right: 8px;">€</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="tier-panel">
+        <div>
+          <span>Tramo alcanzado</span>
+          <strong id="tierLabel">Sin bonificación</strong>
+        </div>
+        <div>
+          <span>Bonificación mensual</span>
+          <strong id="bonusPreview">0,00 €</strong>
+        </div>
+      </div>
+
+      <div class="tier-scale">
+        <span>125 € <b>−10 €/mes</b></span>
+        <span>325 € <b>−20 €/mes</b></span>
+        <span>650 € <b>−30 €/mes</b></span>
+      </div>
+    </section>
+
+    <section id="results" class="iphone-picker glass super-result">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; flex-wrap: wrap; gap: 8px;">
+        <span style="color: #68758b; font-weight: 600;">Cuota mensual tras bonificación</span>
+        <strong id="netMonthlyPayment" style="font-size: 34px; letter-spacing: -0.03em;">—</strong>
+      </div>
+
+      <div class="tier-panel super-result-grid" style="margin-top: 0;">
+        <div>
+          <span>Cuota mensual completa</span>
+          <strong id="monthlyPayment" style="color: inherit;">—</strong>
+        </div>
+        <div>
+          <span>Bonificación del mes</span>
+          <strong id="monthlyBonus">—</strong>
+        </div>
+        <div>
+          <span>Última cuota (valor residual)</span>
+          <strong id="residualPayment" style="color: inherit;">—</strong>
+        </div>
+        <div>
+          <span>Ahorro máximo en 24 meses</span>
+          <strong id="totalBonus">—</strong>
+        </div>
+        <div>
+          <span>Intereses</span>
+          <strong id="interestAmount" style="color: inherit;">—</strong>
+        </div>
+        <div>
+          <span>Total estimado tras bonificaciones</span>
+          <strong id="netTotalAmount" style="color: inherit;">—</strong>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap;">
+        <span class="super-badge" style="padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;">TIN 10,57 %</span>
+        <span id="taeValue" class="super-badge" style="padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;">TAE —</span>
+      </div>
+
+      <p style="font-size: 11.5px; color: #68758b; line-height: 1.45; margin: 16px 0 8px;">
+        La bonificación se determina cada mes según las compras en alimentación. Si no se alcanza un tramo, se cobra la cuota íntegra. La cuota mínima es 0 € y una bonificación superior no genera saldo a devolver. Solo puede bonificarse un iPhone por cuenta; titulares y autorizados se consideran una única cuenta.
+      </p>
+      <p style="font-size: 11.5px; color: #68758b; line-height: 1.45; margin: 0;">
+        Simulación orientativa basada en “Calculadora Super Plan My 10.26”. La concesión y las condiciones definitivas están sujetas a la aprobación de la entidad financiera.
+      </p>
+    </section>
+  </main>
+  <script>
+    const superState = {
+      data: {
+        "source": "Calculadora Super Plan My 10.26.xlsx",
+        "months": 24,
+        "annualRate": 10.57,
+        "bonusTiers": [
+          {"minimumSpend": 0, "monthlyBonus": 0},
+          {"minimumSpend": 125, "monthlyBonus": 10},
+          {"minimumSpend": 325, "monthlyBonus": 20},
+          {"minimumSpend": 650, "monthlyBonus": 30}
+        ],
+        "products": [
+          {"name":"iPhone 17 Pro Max 256GB","pvp":1469,"residual":242.16},
+          {"name":"iPhone 17 Pro Max 512GB","pvp":1719,"residual":283.48},
+          {"name":"iPhone 17 Pro Max 1TB","pvp":1969,"residual":324.80},
+          {"name":"iPhone 17 Pro Max 2TB","pvp":2469,"residual":407.45},
+          {"name":"iPhone 17 Pro 256GB","pvp":1319,"residual":217.37},
+          {"name":"iPhone 17 Pro 512GB","pvp":1569,"residual":258.69},
+          {"name":"iPhone 17 Pro 1TB","pvp":1819,"residual":300.01},
+          {"name":"iPhone 17 256GB","pvp":1109,"residual":273.98},
+          {"name":"iPhone 17 512GB","pvp":1359,"residual":335.97},
+          {"name":"iPhone 17e 256GB","pvp":859,"residual":212.00},
+          {"name":"iPhone 17e 512GB","pvp":1109,"residual":273.98},
+          {"name":"iPhone 18 Pro Max 256GB","pvp":1619,"residual":400.43},
+          {"name":"iPhone 18 Pro Max 512GB","pvp":1869,"residual":462.41},
+          {"name":"iPhone 18 Pro Max 1TB","pvp":2369,"residual":586.38},
+          {"name":"iPhone 18 Pro Max 2TB","pvp":3119,"residual":772.33},
+          {"name":"iPhone 18 Pro 256GB","pvp":1469,"residual":363.24},
+          {"name":"iPhone 18 Pro 512GB","pvp":1719,"residual":425.22},
+          {"name":"iPhone 18 Pro 1TB","pvp":2219,"residual":549.19},
+          {"name":"iPhone 18 Pro 2TB","pvp":2969,"residual":735.14},
+          {"name":"iPhone Duo 256GB","pvp":2339,"residual":578.94},
+          {"name":"iPhone Duo 512GB","pvp":2589,"residual":640.93},
+          {"name":"iPhone Duo 1TB","pvp":3089,"residual":764.89},
+          {"name":"iPhone Duo 2TB","pvp":3839,"residual":950.84}
+        ]
+      },
+      model: null,
+      product: null
+    };
+
+    const byId = id => document.getElementById(id);
+    const euro = value => new Intl.NumberFormat("es-ES", {style:"currency", currency:"EUR"}).format(value);
+    const roundMoney = value => Math.round((value + Number.EPSILON) * 100) / 100;
+    const unique = values => [...new Set(values)];
+    const modelFor = product => product.name.replace(/\s+(?:256GB|512GB|1TB|2TB)$/, "");
+    const modelOrder = ["iPhone 18 Pro Max","iPhone 18 Pro","iPhone Duo","iPhone 17 Pro Max","iPhone 17 Pro","iPhone 17","iPhone 17e"];
+
+    function monthlyPayment(principal, annualRate, months, residual) {
+      const rate = annualRate / 100 / 12;
+      return rate * (principal - residual / Math.pow(1 + rate, months)) / (1 - Math.pow(1 + rate, -months));
+    }
+
+    function financingEstimate(principal, annualRate, months, residual) {
+      const regular = roundMoney(monthlyPayment(principal, annualRate, months, residual));
+      let balance = principal;
+      let interests = 0;
+      for (let period = 1; period < months; period++) {
+        const interest = roundMoney(balance / 12 * annualRate / 100);
+        interests += interest;
+        balance -= regular - interest;
+      }
+      const finalInterest = roundMoney(balance / 12 * annualRate / 100);
+      interests = roundMoney(interests + finalInterest);
+      const adjustedFinal = roundMoney(balance - residual + finalInterest);
+      return {regular, adjustedFinal, interests};
+    }
+
+    function calculateTAE(principal, months, residual, regular, adjustedFinal) {
+      const flows = [-principal, ...Array(months - 1).fill(regular), adjustedFinal, residual];
+      const npv = rate => flows.reduce((total, flow, index) => total + flow / Math.pow(1 + rate, index), 0);
+      let low = 0, high = 0.1;
+      for (let iteration = 0; iteration < 80; iteration++) {
+        const middle = (low + high) / 2;
+        if (npv(middle) > 0) low = middle; else high = middle;
+      }
+      return (Math.pow(1 + (low + high) / 2, 12) - 1) * 100;
+    }
+
+    function bonusFor(spend) {
+      return superState.data.bonusTiers.filter(tier => spend >= tier.minimumSpend).at(-1);
+    }
+
+    function renderModels() {
+      const models = unique(superState.data.products.map(modelFor)).sort((a, b) => modelOrder.indexOf(a) - modelOrder.indexOf(b));
+      if (!models.includes(superState.model)) superState.model = models[0];
+      byId("modelFilter").innerHTML = models.map(model => `<button type="button" class="filter ${model === superState.model ? "active" : ""}" data-model="${model}">${model.replace(/^iPhone\s+/, "")}</button>`).join("");
+      byId("modelFilter").querySelectorAll("button").forEach(button => button.onclick = () => {
+        superState.model = button.dataset.model;
+        renderModels();
+        renderProducts();
+      });
+    }
+
+    function renderProducts() {
+      const products = superState.data.products.filter(product => modelFor(product) === superState.model);
+      byId("productSelect").innerHTML = products.map((product, index) => `<option value="${index}">${product.name}</option>`).join("");
+      superState.product = products[0];
+      byId("productSelect").onchange = () => {
+        superState.product = products[Number(byId("productSelect").value)];
+        syncPriceAndResults();
+      };
+      syncPriceAndResults();
+    }
+
+    function syncPriceAndResults() {
+      byId("priceInput").value = superState.product.pvp;
+      renderResults();
+    }
+
+    function renderResults() {
+      if (!superState.product) return;
+      const price = Number(byId("priceInput").value) || superState.product.pvp;
+      const foodSpend = Math.max(0, Number(byId("foodSpendInput").value) || 0);
+      const tier = bonusFor(foodSpend);
+      const {months, annualRate} = superState.data;
+      const estimate = financingEstimate(price, annualRate, months, superState.product.residual);
+      const appliedBonus = Math.min(tier.monthlyBonus, estimate.regular);
+      const netMonthly = roundMoney(Math.max(0, estimate.regular - appliedBonus));
+      const totalBonus = roundMoney(appliedBonus * months);
+      const grossTotal = roundMoney(price + estimate.interests);
+      const netTotal = roundMoney(grossTotal - totalBonus);
+      const tae = calculateTAE(price, months, superState.product.residual, estimate.regular, estimate.adjustedFinal);
+
+      byId("tierLabel").textContent = tier.monthlyBonus ? `Desde ${euro(tier.minimumSpend)} al mes` : "Sin bonificación";
+      byId("bonusPreview").textContent = tier.monthlyBonus ? `−${euro(appliedBonus)}` : euro(0);
+      byId("netMonthlyPayment").textContent = euro(netMonthly);
+      byId("monthlyPayment").textContent = euro(estimate.regular);
+      byId("monthlyBonus").textContent = tier.monthlyBonus ? `−${euro(appliedBonus)}` : euro(0);
+      byId("residualPayment").textContent = euro(superState.product.residual);
+      byId("totalBonus").textContent = tier.monthlyBonus ? `−${euro(totalBonus)}` : euro(0);
+      byId("interestAmount").textContent = euro(estimate.interests);
+      byId("netTotalAmount").textContent = euro(netTotal);
+      byId("taeValue").textContent = `TAE ${tae.toLocaleString("es-ES", {minimumFractionDigits:2, maximumFractionDigits:2})} %`;
+    }
+
+    byId("priceInput").addEventListener("input", renderResults);
+    byId("foodSpendInput").addEventListener("input", renderResults);
+
+    renderModels();
+    renderProducts();
+  </script>
+</body>
+</html>

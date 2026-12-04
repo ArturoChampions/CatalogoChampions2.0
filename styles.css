@@ -934,3 +934,29 @@ dd {
 }
 .capacity-filters{padding-top:0;padding-bottom:16px}
 .capacity-filters .filter{min-height:38px;padding:8px 14px;font-size:13.5px}
+.planmy-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.planmy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 99px;
+  background: #176bff;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(23, 107, 255, 0.22);
+}
+
+.planmy-button.super {
+  background: #673de6;
+  box-shadow: 0 6px 16px rgba(103, 61, 230, 0.22);
+}
